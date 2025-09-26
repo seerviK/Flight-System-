@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.demo.DemoApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-09-25T17:53:00.536Z" hostname="LAPTOP-TS3801PF" time="0.697">
+  <properties/>
+  <testcase name="contextLoads()" classname="com.example.demo.DemoApplicationTests" time="0.697"/>
+  <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2025-09-25T23:22:53.049+05:30  INFO 31316 --- [    Test worker] com.example.demo.DemoApplicationTests    : Starting DemoApplicationTests using Java 17.0.16 with PID 31316 (started by Kamlesh in D:\Umunthu System Pvt Ltd\FlightBooking)
+2025-09-25T23:22:53.052+05:30  INFO 31316 --- [    Test worker] com.example.demo.DemoApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2025-09-25T23:22:54.287+05:30  INFO 31316 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-25T23:22:54.377+05:30  INFO 31316 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 74 ms. Found 4 JPA repository interfaces.
+2025-09-25T23:22:54.794+05:30  INFO 31316 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-25T23:22:55.102+05:30  INFO 31316 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@527a8665
+2025-09-25T23:22:55.107+05:30  INFO 31316 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-25T23:22:55.309+05:30  INFO 31316 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-25T23:22:55.427+05:30  INFO 31316 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-09-25T23:22:55.516+05:30  INFO 31316 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-25T23:22:56.096+05:30  INFO 31316 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-25T23:22:56.233+05:30  INFO 31316 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.6
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-25T23:22:57.756+05:30  INFO 31316 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-25T23:22:58.292+05:30  INFO 31316 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-25T23:22:58.753+05:30  INFO 31316 --- [    Test worker] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-25T23:22:59.630+05:30  WARN 31316 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-25T23:23:00.223+05:30  INFO 31316 --- [    Test worker] com.example.demo.DemoApplicationTests    : Started DemoApplicationTests in 7.92 seconds (process running for 10.46)
+=== DATABASE CONNECTION INFO ===
+Database URL: jdbc:postgresql://localhost:5432/flightbooking
+Database Product: PostgreSQL
+Database Version: 17.6
+Driver Name: PostgreSQL JDBC Driver
+Connection successful: true
+=== END CONNECTION INFO ===
+Hibernate: select count(*) from airport a1_0
+Hibernate: select count(*) from flight f1_0
+Hibernate: select count(*) from booking b1_0
+=== DATABASE STATUS ON STARTUP ===
+Airports in database: 18
+Flights in database: 19
+Bookings in database: 26
+=== EXISTING FLIGHTS (Sample) ===
+Hibernate: select f1_0.id,f1_0.airline,f1_0.arrival_airport_id,f1_0.arrival_time,f1_0.departure_airport_id,f1_0.departure_time,f1_0.duration,f1_0.flight_number,f1_0.price from flight f1_0
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Hibernate: select a1_0.id,a1_0.city,a1_0.code,a1_0.name from airport a1_0 where a1_0.id=?
+Flight ID: 1 - DL432 (JFK -> LAX) Price: $350.00
+Flight ID: 2 - UA876 (JFK -> LAX) Price: $375.00
+Flight ID: 3 - DL432 (JFK -> LAX) Price: $350.00
+Flight ID: 4 - UA876 (JFK -> LAX) Price: $375.00
+Flight ID: 5 - 6E432 (DEL -> BOM) Price: $4500.00
+Flight ID: 6 - AI131 (DEL -> BOM) Price: $6200.00
+Flight ID: 7 - UK955 (DEL -> BOM) Price: $7800.00
+Flight ID: 8 - 6E516 (DEL -> BLR) Price: $5200.00
+Flight ID: 9 - SG8182 (DEL -> BLR) Price: $4800.00
+Flight ID: 10 - 6E778 (BOM -> BLR) Price: $3800.00
+... and 9 more flights
+=== END DATABASE STATUS ===
+Working with existing database data - 19 flights, 18 airports, 26 bookings
+DataLoader: Using production database - no sample data creation needed
+⚠️  Found 19 flights in database - system ready for operations
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

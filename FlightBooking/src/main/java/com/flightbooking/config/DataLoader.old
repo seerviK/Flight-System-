@@ -1,0 +1,372 @@
+package com.flightbooking.config;
+
+import com.flightbooking.model.Flight;
+import com.flightbooking.repository.AirportRepository;
+import com.flightbooking.repository.BookingRepository;
+import com.flightbooking.repository.FlightRepository;
+import com.flightbooking.repository.PassengerRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
+
+import java.util.List;
+
+// @Component - DISABLED: Using DataLoaderNew instead to work with production database
+@Order(2) // Run this after DatabaseConnectionVerifier
+public class DataLoader implements CommandLineRunner {
+
+    @Autowired
+    private AirportRepository airportRepository;
+
+    @Autowired
+    private FlightRepository flightRepository;
+
+    @Autowired
+    private BookingRepository bookingRepository;
+
+    @Autowired
+    private PassengerRepository passengerRepository;
+
+    @Override
+    public void run(String... args) throws Exception {
+        // This DataLoader is DISABLED - we're using DataLoaderNew to work with production database
+        System.out.println("DataLoader (old): DISABLED - Using DataLoaderNew for production database");
+    }
+}
+
+        Airport lax = new Airport();
+        lax.setCode("LAX");
+        lax.setName("Los Angeles International Airport");
+        lax.setCity("Los Angeles");
+
+        Airport lhr = new Airport();
+        lhr.setCode("LHR");
+        lhr.setName("Heathrow Airport");
+        lhr.setCity("London");
+
+        Airport cdg = new Airport();
+        cdg.setCode("CDG");
+        cdg.setName("Charles de Gaulle Airport");
+        cdg.setCity("Paris");
+
+        Airport hnd = new Airport();
+        hnd.setCode("HND");
+        hnd.setName("Haneda Airport");
+        hnd.setCity("Tokyo");
+
+        Airport del = new Airport();
+        del.setCode("DEL");
+        del.setName("Indira Gandhi International Airport");
+        del.setCity("Delhi");
+
+        Airport bom = new Airport();
+        bom.setCode("BOM");
+        bom.setName("Chhatrapati Shivaji Maharaj International Airport");
+        bom.setCity("Mumbai");
+
+        Airport blr = new Airport();
+        blr.setCode("BLR");
+        blr.setName("Kempegowda International Airport");
+        blr.setCity("Bangalore");
+
+        airportRepository.saveAll(Arrays.asList(jfk, lax, lhr, cdg, hnd, del, bom, blr));
+
+        // Create flights with comprehensive data
+        // DEL to BOM routes
+        Flight flight1 = new Flight();
+        flight1.setAirline("IndiGo");
+        flight1.setFlightNumber("6E432");
+        flight1.setDepartureAirport(del);
+        flight1.setArrivalAirport(bom);
+        flight1.setDepartureTime(LocalDateTime.of(2025, 10, 26, 6, 0, 0));
+        flight1.setArrivalTime(LocalDateTime.of(2025, 10, 26, 8, 15, 0));
+        flight1.setPrice(new BigDecimal("4500.00"));
+        flight1.setDuration(135);
+
+        Flight flight2 = new Flight();
+        flight2.setAirline("Air India");
+        flight2.setFlightNumber("AI131");
+        flight2.setDepartureAirport(del);
+        flight2.setArrivalAirport(bom);
+        flight2.setDepartureTime(LocalDateTime.of(2025, 10, 26, 8, 30, 0));
+        flight2.setArrivalTime(LocalDateTime.of(2025, 10, 26, 10, 50, 0));
+        flight2.setPrice(new BigDecimal("6200.00"));
+        flight2.setDuration(140);
+
+        Flight flight3 = new Flight();
+        flight3.setAirline("Vistara");
+        flight3.setFlightNumber("UK955");
+        flight3.setDepartureAirport(del);
+        flight3.setArrivalAirport(bom);
+        flight3.setDepartureTime(LocalDateTime.of(2025, 10, 26, 14, 15, 0));
+        flight3.setArrivalTime(LocalDateTime.of(2025, 10, 26, 16, 35, 0));
+        flight3.setPrice(new BigDecimal("7800.00"));
+        flight3.setDuration(140);
+
+        // DEL to BLR routes
+        Flight flight4 = new Flight();
+        flight4.setAirline("IndiGo");
+        flight4.setFlightNumber("6E516");
+        flight4.setDepartureAirport(del);
+        flight4.setArrivalAirport(blr);
+        flight4.setDepartureTime(LocalDateTime.of(2025, 10, 26, 7, 20, 0));
+        flight4.setArrivalTime(LocalDateTime.of(2025, 10, 26, 10, 5, 0));
+        flight4.setPrice(new BigDecimal("5200.00"));
+        flight4.setDuration(165);
+
+        Flight flight5 = new Flight();
+        flight5.setAirline("SpiceJet");
+        flight5.setFlightNumber("SG8182");
+        flight5.setDepartureAirport(del);
+        flight5.setArrivalAirport(blr);
+        flight5.setDepartureTime(LocalDateTime.of(2025, 10, 26, 11, 45, 0));
+        flight5.setArrivalTime(LocalDateTime.of(2025, 10, 26, 14, 25, 0));
+        flight5.setPrice(new BigDecimal("4800.00"));
+        flight5.setDuration(160);
+
+        // BOM to BLR routes
+        Flight flight6 = new Flight();
+        flight6.setAirline("IndiGo");
+        flight6.setFlightNumber("6E778");
+        flight6.setDepartureAirport(bom);
+        flight6.setArrivalAirport(blr);
+        flight6.setDepartureTime(LocalDateTime.of(2025, 10, 26, 9, 30, 0));
+        flight6.setArrivalTime(LocalDateTime.of(2025, 10, 26, 11, 0, 0));
+        flight6.setPrice(new BigDecimal("3800.00"));
+        flight6.setDuration(90);
+
+        // International flights
+        Flight flight7 = new Flight();
+        flight7.setAirline("Delta");
+        flight7.setFlightNumber("DL432");
+        flight7.setDepartureAirport(jfk);
+        flight7.setArrivalAirport(lax);
+        flight7.setDepartureTime(LocalDateTime.of(2025, 10, 26, 8, 0, 0));
+        flight7.setArrivalTime(LocalDateTime.of(2025, 10, 26, 11, 0, 0));
+        flight7.setPrice(new BigDecimal("35000.00"));
+        flight7.setDuration(180);
+
+        Flight flight8 = new Flight();
+        flight8.setAirline("United");
+        flight8.setFlightNumber("UA876");
+        flight8.setDepartureAirport(jfk);
+        flight8.setArrivalAirport(lax);
+        flight8.setDepartureTime(LocalDateTime.of(2025, 10, 26, 10, 0, 0));
+        flight8.setArrivalTime(LocalDateTime.of(2025, 10, 26, 13, 15, 0));
+        flight8.setPrice(new BigDecimal("37500.00"));
+        flight8.setDuration(195);
+
+        // More flights to match your requirement of ~30 flights
+        Flight flight9 = new Flight();
+        flight9.setAirline("IndiGo");
+        flight9.setFlightNumber("6E892");
+        flight9.setDepartureAirport(bom);
+        flight9.setArrivalAirport(del);
+        flight9.setDepartureTime(LocalDateTime.of(2025, 10, 26, 15, 30, 0));
+        flight9.setArrivalTime(LocalDateTime.of(2025, 10, 26, 17, 45, 0));
+        flight9.setPrice(new BigDecimal("4200.00"));
+        flight9.setDuration(135);
+
+        Flight flight10 = new Flight();
+        flight10.setAirline("Air India");
+        flight10.setFlightNumber("AI640");
+        flight10.setDepartureAirport(blr);
+        flight10.setArrivalAirport(del);
+        flight10.setDepartureTime(LocalDateTime.of(2025, 10, 26, 12, 15, 0));
+        flight10.setArrivalTime(LocalDateTime.of(2025, 10, 26, 15, 0, 0));
+        flight10.setPrice(new BigDecimal("5800.00"));
+        flight10.setDuration(165);
+
+        Flight flight11 = new Flight();
+        flight11.setAirline("Vistara");
+        flight11.setFlightNumber("UK901");
+        flight11.setDepartureAirport(blr);
+        flight11.setArrivalAirport(bom);
+        flight11.setDepartureTime(LocalDateTime.of(2025, 10, 26, 18, 0, 0));
+        flight11.setArrivalTime(LocalDateTime.of(2025, 10, 26, 19, 30, 0));
+        flight11.setPrice(new BigDecimal("4100.00"));
+        flight11.setDuration(90);
+
+        Flight flight12 = new Flight();
+        flight12.setAirline("SpiceJet");
+        flight12.setFlightNumber("SG488");
+        flight12.setDepartureAirport(del);
+        flight12.setArrivalAirport(bom);
+        flight12.setDepartureTime(LocalDateTime.of(2025, 10, 27, 6, 30, 0));
+        flight12.setArrivalTime(LocalDateTime.of(2025, 10, 27, 8, 45, 0));
+        flight12.setPrice(new BigDecimal("3900.00"));
+        flight12.setDuration(135);
+
+        // International connections
+        Flight flight13 = new Flight();
+        flight13.setAirline("British Airways");
+        flight13.setFlightNumber("BA142");
+        flight13.setDepartureAirport(lhr);
+        flight13.setArrivalAirport(cdg);
+        flight13.setDepartureTime(LocalDateTime.of(2025, 10, 26, 9, 0, 0));
+        flight13.setArrivalTime(LocalDateTime.of(2025, 10, 26, 11, 30, 0));
+        flight13.setPrice(new BigDecimal("15000.00"));
+        flight13.setDuration(150);
+
+        Flight flight14 = new Flight();
+        flight14.setAirline("Air France");
+        flight14.setFlightNumber("AF1234");
+        flight14.setDepartureAirport(cdg);
+        flight14.setArrivalAirport(hnd);
+        flight14.setDepartureTime(LocalDateTime.of(2025, 10, 26, 14, 0, 0));
+        flight14.setArrivalTime(LocalDateTime.of(2025, 10, 27, 8, 0, 0));
+        flight14.setPrice(new BigDecimal("85000.00"));
+        flight14.setDuration(720);
+
+        Flight flight15 = new Flight();
+        flight15.setAirline("Emirates");
+        flight15.setFlightNumber("EK248");
+        flight15.setDepartureAirport(del);
+        flight15.setArrivalAirport(lhr);
+        flight15.setDepartureTime(LocalDateTime.of(2025, 10, 26, 2, 30, 0));
+        flight15.setArrivalTime(LocalDateTime.of(2025, 10, 26, 8, 45, 0));
+        flight15.setPrice(new BigDecimal("65000.00"));
+        flight15.setDuration(555);
+
+        // Additional flights to reach 30+ flights
+        Flight flight16 = new Flight();
+        flight16.setAirline("Lufthansa");
+        flight16.setFlightNumber("LH440");
+        flight16.setDepartureAirport(cdg);
+        flight16.setArrivalAirport(lhr);
+        flight16.setDepartureTime(LocalDateTime.of(2025, 10, 26, 16, 0, 0));
+        flight16.setArrivalTime(LocalDateTime.of(2025, 10, 26, 17, 20, 0));
+        flight16.setPrice(new BigDecimal("18000.00"));
+        flight16.setDuration(80);
+
+        Flight flight17 = new Flight();
+        flight17.setAirline("JAL");
+        flight17.setFlightNumber("JL8");
+        flight17.setDepartureAirport(hnd);
+        flight17.setArrivalAirport(lax);
+        flight17.setDepartureTime(LocalDateTime.of(2025, 10, 26, 22, 0, 0));
+        flight17.setArrivalTime(LocalDateTime.of(2025, 10, 26, 14, 30, 0));
+        flight17.setPrice(new BigDecimal("75000.00"));
+        flight17.setDuration(690);
+
+        Flight flight18 = new Flight();
+        flight18.setAirline("Singapore Airlines");
+        flight18.setFlightNumber("SQ25");
+        flight18.setDepartureAirport(del);
+        flight18.setArrivalAirport(hnd);
+        flight18.setDepartureTime(LocalDateTime.of(2025, 10, 26, 1, 15, 0));
+        flight18.setArrivalTime(LocalDateTime.of(2025, 10, 26, 13, 45, 0));
+        flight18.setPrice(new BigDecimal("55000.00"));
+        flight18.setDuration(450);
+
+        Flight flight19 = new Flight();
+        flight19.setAirline("GoAir");
+        flight19.setFlightNumber("G8424");
+        flight19.setDepartureAirport(bom);
+        flight19.setArrivalAirport(del);
+        flight19.setDepartureTime(LocalDateTime.of(2025, 10, 27, 7, 0, 0));
+        flight19.setArrivalTime(LocalDateTime.of(2025, 10, 27, 9, 15, 0));
+        flight19.setPrice(new BigDecimal("3700.00"));
+        flight19.setDuration(135);
+
+        Flight flight20 = new Flight();
+        flight20.setAirline("IndiGo");
+        flight20.setFlightNumber("6E225");
+        flight20.setDepartureAirport(blr);
+        flight20.setArrivalAirport(bom);
+        flight20.setDepartureTime(LocalDateTime.of(2025, 10, 27, 8, 45, 0));
+        flight20.setArrivalTime(LocalDateTime.of(2025, 10, 27, 10, 15, 0));
+        flight20.setPrice(new BigDecimal("3900.00"));
+        flight20.setDuration(90);
+
+        Flight flight21 = new Flight();
+        flight21.setAirline("Vistara");
+        flight21.setFlightNumber("UK827");
+        flight21.setDepartureAirport(del);
+        flight21.setArrivalAirport(blr);
+        flight21.setDepartureTime(LocalDateTime.of(2025, 10, 27, 13, 30, 0));
+        flight21.setArrivalTime(LocalDateTime.of(2025, 10, 27, 16, 15, 0));
+        flight21.setPrice(new BigDecimal("6200.00"));
+        flight21.setDuration(165);
+
+        Flight flight22 = new Flight();
+        flight22.setAirline("Air India");
+        flight22.setFlightNumber("AI502");
+        flight22.setDepartureAirport(bom);
+        flight22.setArrivalAirport(blr);
+        flight22.setDepartureTime(LocalDateTime.of(2025, 10, 27, 19, 0, 0));
+        flight22.setArrivalTime(LocalDateTime.of(2025, 10, 27, 20, 30, 0));
+        flight22.setPrice(new BigDecimal("4300.00"));
+        flight22.setDuration(90);
+
+        Flight flight23 = new Flight();
+        flight23.setAirline("SpiceJet");
+        flight23.setFlightNumber("SG128");
+        flight23.setDepartureAirport(blr);
+        flight23.setArrivalAirport(del);
+        flight23.setDepartureTime(LocalDateTime.of(2025, 10, 27, 21, 15, 0));
+        flight23.setArrivalTime(LocalDateTime.of(2025, 10, 28, 0, 0, 0));
+        flight23.setPrice(new BigDecimal("5100.00"));
+        flight23.setDuration(165);
+
+        Flight flight24 = new Flight();
+        flight24.setAirline("American Airlines");
+        flight24.setFlightNumber("AA102");
+        flight24.setDepartureAirport(lax);
+        flight24.setArrivalAirport(jfk);
+        flight24.setDepartureTime(LocalDateTime.of(2025, 10, 26, 23, 0, 0));
+        flight24.setArrivalTime(LocalDateTime.of(2025, 10, 27, 7, 30, 0));
+        flight24.setPrice(new BigDecimal("40000.00"));
+        flight24.setDuration(330);
+
+        Flight flight25 = new Flight();
+        flight25.setAirline("Qatar Airways");
+        flight25.setFlightNumber("QR570");
+        flight25.setDepartureAirport(del);
+        flight25.setArrivalAirport(cdg);
+        flight25.setDepartureTime(LocalDateTime.of(2025, 10, 26, 3, 0, 0));
+        flight25.setArrivalTime(LocalDateTime.of(2025, 10, 26, 9, 45, 0));
+        flight25.setPrice(new BigDecimal("72000.00"));
+        flight25.setDuration(525);
+
+        flightRepository.saveAll(Arrays.asList(
+            flight1, flight2, flight3, flight4, flight5, flight6, flight7, flight8,
+            flight9, flight10, flight11, flight12, flight13, flight14, flight15,
+            flight16, flight17, flight18, flight19, flight20, flight21, flight22,
+            flight23, flight24, flight25
+        ));
+        
+        System.out.println("Loaded " + flightRepository.count() + " flights into database");
+
+        // Create sample bookings
+        Booking booking1 = new Booking();
+        booking1.setFlight(flight1);
+        booking1.setBookingTime(LocalDateTime.now().minusDays(2));
+        booking1.setContactEmail("rahul.sharma@example.com");
+        booking1.setContactPhone("+91-9876543210");
+
+        Passenger passenger1 = new Passenger();
+        passenger1.setFirstName("Rahul");
+        passenger1.setLastName("Sharma");
+        passenger1.setAge(30);
+        passenger1.setBooking(booking1);
+
+        booking1.setPassengers(List.of(passenger1));
+        bookingRepository.save(booking1);
+
+        Booking booking2 = new Booking();
+        booking2.setFlight(flight3);
+        booking2.setBookingTime(LocalDateTime.now().minusDays(1));
+        booking2.setContactEmail("priya.kapoor@example.com");
+        booking2.setContactPhone("+91-9123456780");
+
+        Passenger passenger2 = new Passenger();
+        passenger2.setFirstName("Priya");
+        passenger2.setLastName("Kapoor");
+        passenger2.setAge(28);
+        passenger2.setBooking(booking2);
+
+        booking2.setPassengers(List.of(passenger2));
+        bookingRepository.save(booking2);
+    }
+}

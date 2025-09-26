@@ -1,0 +1,100 @@
+
+# Flight Booking API Explanation
+
+This document provides a detailed explanation of the Flight Booking API, including the project structure, how to run the application, and how to use the APIs.
+
+## Project Structure
+
+The project is a standard Spring Boot application with the following structure:
+
+- `src/main/java/com/flightbooking`:
+    - `controller`: Contains the REST controllers that expose the API endpoints.
+    - `dto`: Contains the Data Transfer Objects (DTOs) used for request and response bodies.
+    - `model`: Contains the JPA entities that map to the database tables.
+    - `repository`: Contains the Spring Data JPA repositories for database access.
+    - `service`: Contains the business logic of the application.
+- `src/main/resources`:
+    - `application.properties`: Contains the application configuration, including the database connection details.
+    - `data.sql`: Contains sample data that is inserted into the database on startup.
+- `database_scripts.txt`: Contains the SQL scripts to create the database and tables.
+- `postman_APIs.txt`: Contains the Postman collection for the APIs.
+
+## How to Run the Application
+
+1. **Database Setup**:
+   - Make sure you have PostgreSQL installed and running.
+   - Create a new database named `flightbooking`.
+   - You can use the scripts in `database_scripts.txt` to create the database and tables.
+
+2. **Application Configuration**:
+   - Open the `src/main/resources/application.properties` file.
+   - Update the `spring.datasource.username` and `spring.datasource.password` properties with your PostgreSQL username and password.
+
+3. **Run the Application**:
+   - You can run the application from your IDE by running the `FlightbookingApplication` class.
+   - Alternatively, you can run the application from the command line using Maven:
+     ```bash
+     mvn spring-boot:run
+     gradlew.bat bootRun
+
+     ```
+
+## How to Use the APIs
+
+The APIs are documented in the `postman_APIs.txt` file. You can use a tool like Postman or cURL to test the APIs.
+
+### Search for Flights
+
+- **Endpoint**: `GET /api/flights/search`
+- **Query Parameters**:
+    - `departureAirportCode`: The code of the departure airport (e.g., `JFK`).
+    - `arrivalAirportCode`: The code of the arrival airport (e.g., `LAX`).
+    - `departureDate`: The departure date in `YYYY-MM-DD` format.
+    - `sortBy` (optional): The field to sort the results by. Can be `price`, `duration`, `departureTime`, or `arrivalTime`.
+    - `airline` (optional): The airline to filter the results by.
+
+### Create a Booking
+
+- **Endpoint**: `POST /api/bookings`
+- **Request Body**: A JSON object containing the flight ID, passenger details, and contact information.
+
+### Get Booking Details
+
+- **Endpoint**: `GET /api/bookings/{bookingId}`
+- **Path Variable**:
+    - `bookingId`: The ID of the booking to retrieve.
+
+## Flow of the Backend
+
+1.  **Search for a flight:**
+    *   The user sends a `GET` request to `/api/flights/search` with the departure and arrival airport codes and the departure date.
+    *   The `FlightController` calls the `FlightService` to search for flights.
+    *   The `FlightService` uses the `FlightRepository` to query the database for flights that match the search criteria.
+    *   The `FlightService` can also filter and sort the results based on the optional query parameters.
+    *   The `FlightController` returns a list of flights to the user.
+
+2.  **Book a flight:**
+    *   The user selects a flight and sends a `POST` request to `/api/bookings` with the flight ID, passenger details, and contact information.
+    *   The `BookingController` calls the `BookingService` to create a booking.
+    *   The `BookingService` retrieves the flight from the database using the `FlightRepository`.
+    *   The `BookingService` creates a new `Booking` object and saves it to the database using the `BookingRepository`.
+    - The `BookingService` also creates new `Passenger` objects and associates them with the booking.
+    *   The `BookingController` returns the created booking to the user.
+
+3.  **View booking details:**
+    *   The user sends a `GET` request to `/api/bookings/{bookingId}` with the booking ID.
+    *   The `BookingController` calls the `BookingService` to retrieve the booking.
+    *   The `BookingService` uses the `BookingRepository` to query the database for the booking with the given ID.
+    *   The `BookingController` returns the booking details to the user.
+
+
+Flight_System Folder is created for pushing backend and frontend in my github repo.
+FlightBooking is the backend
+flight-booking-frontend is the frontend
+
+Tables we gonna use:
+flight
+bookings
+passenger
+airport
+users

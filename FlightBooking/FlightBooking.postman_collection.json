@@ -1,0 +1,95 @@
+{
+	"info": {
+		"_postman_id": "a8dcd74b-9a43-4c7c-8a2e-7e63d8b1f3a5",
+		"name": "Flight Booking API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Search Flights",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"flights",
+						"search"
+					],
+					"query": [
+						{
+							"key": "departureAirportCode",
+							"value": "JFK"
+						},
+						{
+							"key": "arrivalAirportCode",
+							"value": "LAX"
+						},
+						{
+							"key": "departureDate",
+							"value": "2025-10-26"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Booking",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"flightId\": 1,\n    \"passengers\": [\n        {\n            \"firstName\": \"John\",\n            \"lastName\": \"Doe\",\n            \"age\": 30\n        },\n        {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\",\n            \"age\": 28\n        }\n    ],\n    \"contactEmail\": \"john.doe@example.com\",\n    \"contactPhone\": \"123-456-7890\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/bookings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"bookings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Booking By Id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/bookings/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"bookings",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,98 @@
+**Postman Collection**
+
+You can find the Postman collection in the `FlightBooking.postman_collection.json` file. You can import this file into Postman to get all the API requests.
+
+**How to Import**
+
+1. Open Postman.
+2. Click on `File` > `Import`.
+3. Select the `FlightBooking.postman_collection.json` file.
+4. The collection will be imported and you can find it in the `Collections` tab on the left side of the Postman window.
+
+---
+
+### Search for Flights
+
+**GET** `http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26`
+
+**cURL**
+```bash
+curl -X GET 'http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26'
+```
+
+### Search for Flights with Sorting
+
+**GET** `http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26&sortBy=price`
+
+**cURL**
+```bash
+curl -X GET 'http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26&sortBy=price'
+```
+
+### Search for Flights with Airline Filter
+
+**GET** `http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26&airline=Delta`
+
+**cURL**
+```bash
+curl -X GET 'http://localhost:8080/api/flights/search?departureAirportCode=JFK&arrivalAirportCode=LAX&departureDate=2025-10-26&airline=Delta'
+```
+
+### Create a Booking
+
+**POST** `http://localhost:8080/api/bookings`
+
+**Headers**
+`Content-Type: application/json`
+
+**Body**
+```json
+{
+    "flightId": 1,
+    "passengers": [
+        {
+            "firstName": "John",
+            "lastName": "Doe",
+            "age": 30
+        },
+        {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "age": 28
+        }
+    ],
+    "contactEmail": "john.doe@example.com",
+    "contactPhone": "123-456-7890"
+}
+```
+
+**cURL**
+```bash
+curl -X POST -H "Content-Type: application/json" -d '
+{
+    "flightId": 1,
+    "passengers": [
+        {
+            "firstName": "John",
+            "lastName": "Doe",
+            "age": 30
+        },
+        {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "age": 28
+        }
+    ],
+    "contactEmail": "john.doe@example.com",
+    "contactPhone": "123-456-7890"
+}' http://localhost:8080/api/bookings
+```
+
+### Get Booking Details
+
+**GET** `http://localhost:8080/api/bookings/1`
+
+**cURL**
+```bash
+curl -X GET http://localhost:8080/api/bookings/1
+```
